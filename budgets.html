@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Budgets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="budgets.css">
+</head>
+<body>
+    <div class="budgets-shell">
+        <aside class="budgets-sidebar">
+            <button class="sidebar-brand" type="button" data-route="index.html" aria-label="Go to overview">f</button>
+
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <button class="sidebar-link" type="button" data-route="index.html" aria-label="Overview">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="transactions.html" aria-label="Transactions">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+                <button class="sidebar-link is-active" type="button" aria-current="page" aria-label="Budgets">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="pots.html" aria-label="Pots">
+                    <i class="fa-solid fa-jar"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="recurring-bills.html" aria-label="Recurring bills">
+                    <i class="fa-solid fa-receipt"></i>
+                </button>
+            </nav>
+
+            <button class="sidebar-logout" id="logoutButton" type="button" aria-label="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </aside>
+
+        <main class="budgets-main">
+            <header class="budgets-header">
+                <div>
+                    <h1>Budgets</h1>
+                </div>
+                <button class="new-budget-btn" id="openBudgetModal" type="button">+Add New Budget</button>
+            </header>
+
+            <p class="auth-warning" id="authWarning" role="alert" aria-live="polite"></p>
+
+            <section class="budgets-content">
+                <div class="empty-message" id="emptyBudgetMessage">You haven't created a budget yet.</div>
+                <div class="budgets-grid" id="budgetsGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="budgetModal" hidden>
+        <section class="budget-modal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+            <div class="budget-modal__header">
+                <h2 id="budgetModalTitle">Add New Budget</h2>
+                <button class="modal-close" id="closeBudgetModal" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="budget-modal__description">Choose a category to set a spending budget. These categories can help you monitor spending.</p>
+
+            <form id="budgetForm" class="budget-form" novalidate>
+                <label class="modal-field">
+                    <span>Category</span>
+                    <div class="modal-input-wrap modal-input-wrap--focus">
+                        <select id="budgetCategory" name="budgetCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Groceries">Groceries</option>
+                            <option value="Dining">Dining</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </label>
+
+                <label class="modal-field">
+                    <span>Maximum Spend</span>
+                    <input id="budgetAmount" name="budgetAmount" type="number" min="0.01" step="0.01" placeholder="e.g. $2000" required>
+                </label>
+
+                <label class="modal-field">
+                    <span>Theme</span>
+                    <div class="modal-input-wrap">
+                        <select id="budgetTheme" name="budgetTheme" required>
+                            <option value="">Select a theme</option>
+                            <option value="#2f8b84">Teal</option>
+                            <option value="#efc59b">Sand</option>
+                            <option value="#7ec7d8">Sky</option>
+                            <option value="#e98e8b">Coral</option>
+                            <option value="#8a7cf6">Indigo</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </label>
+
+                <p class="form-message" id="formMessage" role="alert" aria-live="polite"></p>
+
+                <button class="submit-budget-btn" type="submit">Submit</button>
+            </form>
+        </section>
+    </div>
+
+    <script type="module" src="budgets.js"></script>
+</body>
+</html>

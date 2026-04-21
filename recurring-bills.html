@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Recurring Bills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="recurring-bills.css">
+</head>
+<body>
+    <div class="bills-shell">
+        <aside class="bills-sidebar">
+            <button class="sidebar-brand" type="button" data-route="index.html" aria-label="Go to overview">f</button>
+
+            <nav class="sidebar-nav" aria-label="Primary navigation">
+                <button class="sidebar-link" type="button" data-route="index.html" aria-label="Overview">
+                    <i class="fa-solid fa-house"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="transactions.html" aria-label="Transactions">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="budgets.html" aria-label="Budgets">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </button>
+                <button class="sidebar-link" type="button" data-route="pots.html" aria-label="Pots">
+                    <i class="fa-solid fa-jar"></i>
+                </button>
+                <button class="sidebar-link is-active" type="button" aria-current="page" aria-label="Recurring bills">
+                    <i class="fa-solid fa-receipt"></i>
+                </button>
+            </nav>
+
+            <button class="sidebar-logout" id="logoutButton" type="button" aria-label="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </aside>
+
+        <main class="bills-main">
+            <header class="bills-header">
+                <div>
+                    <h1>Recurring Bills</h1>
+                </div>
+            </header>
+
+            <p class="auth-warning" id="authWarning" role="alert" aria-live="polite"></p>
+
+            <section class="bills-layout">
+                <div class="summary-column">
+                    <article class="total-card">
+                        <div class="total-card__icon">
+                            <i class="fa-regular fa-note-sticky"></i>
+                        </div>
+                        <p class="total-card__label">Total bills</p>
+                        <p class="total-card__amount" id="totalBills">$0.00</p>
+                    </article>
+
+                    <article class="summary-card">
+                        <h2>Summary</h2>
+
+                        <div class="summary-row">
+                            <span>Paid bills</span>
+                            <strong id="paidBills">$0.00</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Upcoming</span>
+                            <strong id="totalUpcoming">$0.00</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Due Soon</span>
+                            <strong class="summary-row__due" id="dueSoon">$0.00</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <section class="table-panel">
+                    <div class="table-toolbar">
+                        <label class="search-field" aria-label="Search bills">
+                            <input id="searchInput" type="search" placeholder="Search bills">
+                        </label>
+
+                        <label class="sort-field">
+                            <span>Sort by</span>
+                            <select id="sortSelect">
+                                <option value="latest">Latest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="az">A to Z</option>
+                                <option value="za">Z to A</option>
+                                <option value="highest">Highest</option>
+                                <option value="lowest">Lowest</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="bills-table">
+                        <div class="bills-table__head">
+                            <span>Bill Title</span>
+                            <span>Due Date</span>
+                            <span class="align-right">Amount</span>
+                        </div>
+                        <div class="bills-table__body" id="billsRows"></div>
+                    </div>
+
+                    <div class="bills-pagination">
+                        <button class="page-btn" id="prevPageButton" type="button">
+                            <i class="fa-solid fa-caret-left"></i>
+                            <span>Prev</span>
+                        </button>
+                        <p class="page-indicator" id="pageIndicator">Page 1 of 1</p>
+                        <button class="page-btn" id="nextPageButton" type="button">
+                            <span>Next</span>
+                            <i class="fa-solid fa-caret-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="recurring-bills.js"></script>
+</body>
+</html>

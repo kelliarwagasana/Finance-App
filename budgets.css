@@ -1,0 +1,360 @@
+:root {
+    --bg: #f7f2eb;
+    --surface: #ffffff;
+    --sidebar: #232127;
+    --text: #1f2231;
+    --muted: #b8b2ab;
+    --copy: #62748f;
+    --line: #dfebf4;
+    --line-strong: #b9afa5;
+    --shadow: 0 24px 60px rgba(35, 33, 39, 0.08);
+    --warning-bg: #fde9e7;
+    --warning-text: #ba4d4d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Space Grotesk", sans-serif;
+    background: linear-gradient(180deg, #fcf8f2 0%, var(--bg) 100%);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.budgets-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+}
+
+.budgets-sidebar {
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0 1.25rem;
+}
+
+.sidebar-brand,
+.sidebar-link,
+.sidebar-logout {
+    border: 0;
+    background: transparent;
+    color: #b7b4b8;
+    cursor: pointer;
+}
+
+.sidebar-brand {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 3rem;
+}
+
+.sidebar-link,
+.sidebar-logout {
+    font-size: 1.55rem;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.sidebar-link:hover,
+.sidebar-logout:hover {
+    color: white;
+    transform: translateY(-1px);
+}
+
+.sidebar-link.is-active {
+    color: #2f8b84;
+}
+
+.budgets-main {
+    padding: 2rem 2rem 3rem;
+}
+
+.budgets-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.welcome-note {
+    color: #787471;
+    margin-bottom: 0.35rem;
+}
+
+.budgets-header h1 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    letter-spacing: -0.08em;
+}
+
+.new-budget-btn {
+    border: 3px solid #232127;
+    box-shadow: inset 0 0 0 4px white;
+    background: #232127;
+    color: white;
+    padding: 1.5rem 1.8rem;
+    border-radius: 22px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.auth-warning {
+    display: none;
+    margin-bottom: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    font-weight: 600;
+}
+
+.auth-warning.is-visible {
+    display: block;
+}
+
+.budgets-content {
+    min-height: 70vh;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 4rem;
+}
+
+.budgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.budget-card {
+    background: var(--surface);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    padding: 1.35rem;
+}
+
+.budget-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.budget-card__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.budget-card__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+}
+
+.budget-card__amount {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    margin-bottom: 1rem;
+}
+
+.budget-card__meta {
+    color: #7f7b77;
+    font-size: 0.95rem;
+}
+
+.budget-progress {
+    height: 14px;
+    border-radius: 999px;
+    background: #f3ede8;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.budget-progress__fill {
+    height: 100%;
+    border-radius: inherit;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 23, 0.48);
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.budget-modal {
+    width: min(100%, 820px);
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 34px 80px rgba(20, 18, 23, 0.22);
+    padding: 1.9rem 2rem 2rem;
+}
+
+.budget-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.budget-modal__header h2 {
+    font-size: 1.9rem;
+    letter-spacing: -0.06em;
+}
+
+.modal-close {
+    border: 0;
+    background: transparent;
+    color: #5d6270;
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+.budget-modal__description {
+    color: var(--copy);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.8rem;
+    max-width: 48ch;
+}
+
+.budget-form {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.modal-field {
+    display: grid;
+    gap: 0.65rem;
+    color: #6f6a66;
+    font-size: 0.95rem;
+}
+
+.modal-field input,
+.modal-field select {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    background: white;
+    color: var(--copy);
+    padding: 1.1rem 1.2rem;
+}
+
+.modal-input-wrap {
+    position: relative;
+}
+
+.modal-input-wrap select {
+    border-color: var(--line);
+    padding-right: 3rem;
+}
+
+.modal-input-wrap--focus {
+    border: 3px solid #232127;
+    border-radius: 18px;
+    padding: 3px;
+}
+
+.modal-input-wrap--focus select {
+    border-color: var(--line-strong);
+}
+
+.modal-input-wrap i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b0bccb;
+    pointer-events: none;
+}
+
+.form-message {
+    min-height: 1.3rem;
+    color: #cb5757;
+    font-weight: 500;
+}
+
+.form-message.is-success {
+    color: #2f8b84;
+}
+
+.submit-budget-btn {
+    border: 0;
+    background: #232127;
+    color: white;
+    border-radius: 18px;
+    padding: 1.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .budgets-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .new-budget-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 720px) {
+    .budgets-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .budgets-sidebar {
+        flex-direction: row;
+        padding: 1rem;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .budgets-main {
+        padding: 1rem;
+    }
+
+    .budget-modal {
+        padding: 1.2rem;
+    }
+}

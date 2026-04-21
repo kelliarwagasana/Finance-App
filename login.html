@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-hero">
+            <div class="auth-hero__brand">finance</div>
+
+            <div class="hero-illustration" aria-hidden="true">
+                <div class="hero-illustration__shape hero-illustration__shape--top"></div>
+                <div class="hero-illustration__shape hero-illustration__shape--bill"></div>
+                <div class="hero-illustration__shape hero-illustration__shape--loop"></div>
+                <div class="hero-character">
+                    <div class="hero-character__head"></div>
+                    <div class="hero-character__cap"></div>
+                    <div class="hero-character__body"></div>
+                    <div class="hero-character__arm"></div>
+                    <div class="hero-character__leg hero-character__leg--left"></div>
+                    <div class="hero-character__leg hero-character__leg--right"></div>
+                </div>
+            </div>
+
+            <div class="auth-hero__copy">
+                <h1>Keep track of your money and save for your future</h1>
+                <p>Personal finance app puts you in control of your spending. Track transactions, set budgets, and add to savings pots easily.</p>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-panel__card">
+                <div class="auth-panel__header">
+                    <h2 id="authTitle">Login</h2>
+                    <p id="authSubtitle">Welcome back. Use your saved account to continue.</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+                    <button class="auth-tab is-active" id="loginTab" type="button" data-mode="login">Login</button>
+                    <button class="auth-tab" id="signupTab" type="button" data-mode="signup">Sign Up</button>
+                </div>
+
+                <form id="authForm" class="auth-form" novalidate>
+                    <div class="form-field is-hidden" id="nameField">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" placeholder="Name" autocomplete="name">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="field-note" id="passwordHint">Passwords must be at least 8 characters</p>
+                    </div>
+
+                    <p class="form-message" id="formMessage" role="alert" aria-live="polite"></p>
+
+                    <button class="submit-btn" id="submitButton" type="submit">Login</button>
+                </form>
+
+                <p class="auth-switch" id="authSwitchText">
+                    Need to create an account?
+                    <button class="auth-switch__button" id="switchModeButton" type="button">Sign Up</button>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+:root {
+    --bg: #f7f2eb;
+    --surface: #ffffff;
+    --surface-soft: #f7f3ee;
+    --sidebar: #232127;
+    --text: #1f2231;
+    --muted: #6d6b69;
+    --line: #e7ecef;
+    --teal: #2f8b84;
+    --danger: #df5a45;
+    --shadow: 0 24px 60px rgba(35, 33, 39, 0.08);
+    --warning-bg: #fde9e7;
+    --warning-text: #ba4d4d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Space Grotesk", sans-serif;
+    background: linear-gradient(180deg, #fcf8f2 0%, var(--bg) 100%);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+.bills-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+}
+
+.bills-sidebar {
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0 1.25rem;
+}
+
+.sidebar-brand,
+.sidebar-link,
+.sidebar-logout {
+    border: 0;
+    background: transparent;
+    color: #b7b4b8;
+    cursor: pointer;
+}
+
+.sidebar-brand {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 3rem;
+}
+
+.sidebar-link,
+.sidebar-logout {
+    font-size: 1.55rem;
+    transition: color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.sidebar-link:hover,
+.sidebar-logout:hover {
+    color: white;
+    transform: translateY(-1px);
+}
+
+.sidebar-link.is-active {
+    color: var(--teal);
+}
+
+.bills-main {
+    padding: 2rem 2rem 3rem;
+}
+
+.bills-header {
+    margin-bottom: 2rem;
+}
+
+.welcome-note {
+    color: #787471;
+    margin-bottom: 0.35rem;
+}
+
+.bills-header h1 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    letter-spacing: -0.08em;
+}
+
+.auth-warning {
+    display: none;
+    margin-bottom: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    font-weight: 600;
+}
+
+.auth-warning.is-visible {
+    display: block;
+}
+
+.bills-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.summary-column {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+}
+
+.total-card,
+.summary-card,
+.table-panel {
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.total-card {
+    background: #232127;
+    color: white;
+    padding: 2rem;
+}
+
+.total-card__icon {
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+}
+
+.total-card__label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.total-card__amount {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+}
+
+.summary-card {
+    padding: 1.8rem 2rem;
+}
+
+.summary-card h2 {
+    font-size: 2rem;
+    letter-spacing: -0.05em;
+    margin-bottom: 1.5rem;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+    color: #626061;
+}
+
+.summary-row:first-of-type {
+    border-top: 0;
+}
+
+.summary-row strong {
+    color: var(--text);
+}
+
+.summary-row__due {
+    color: var(--danger);
+}
+
+.table-panel {
+    padding: 1.75rem;
+}
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.8rem;
+    flex-wrap: wrap;
+}
+
+.search-field {
+    flex: 1 1 420px;
+}
+
+.search-field input,
+.sort-field select {
+    width: 100%;
+    border: 1px solid #bbb0a4;
+    border-radius: 16px;
+    background: white;
+    color: #5d7398;
+    padding: 1.1rem 1.25rem;
+}
+
+.sort-field {
+    display: grid;
+    grid-template-columns: auto minmax(180px, 280px);
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--muted);
+}
+
+.sort-field select {
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.bills-table__head,
+.bill-row {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 0.85fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.bills-table__head {
+    color: var(--muted);
+    padding: 0 1rem 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.bills-table__body {
+    min-height: 280px;
+    display: grid;
+    align-content: start;
+}
+
+.bill-row {
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid #f0ede8;
+}
+
+.bill-title {
+    font-weight: 700;
+}
+
+.bill-meta {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.bill-amount {
+    font-weight: 700;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.empty-state {
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+}
+
+.bills-pagination {
+    margin-top: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.page-btn {
+    border: 0;
+    background: var(--surface-soft);
+    color: #918f8d;
+    padding: 1rem 1.15rem;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.page-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+    .bills-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .sort-field {
+        grid-template-columns: 1fr;
+    }
+
+    .bills-table__head {
+        display: none;
+    }
+
+    .bill-row {
+        grid-template-columns: 1fr;
+    }
+
+    .align-right {
+        text-align: left;
+    }
+}
+
+@media (max-width: 720px) {
+    .bills-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .bills-sidebar {
+        flex-direction: row;
+        padding: 1rem;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .bills-main {
+        padding: 1rem;
+    }
+
+    .table-panel,
+    .summary-card,
+    .total-card {
+        padding: 1.2rem;
+    }
+}

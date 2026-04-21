@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <h1>finance</h1>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Primary navigation">
+                <button class="nav-item is-active" data-section="Overview" type="button">
+                    <span class="nav-item__icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="nav-item__label">Overview</span>
+                </button>
+                <button class="nav-item" data-section="Transactions" data-route="transactions.html" type="button">
+                    <span class="nav-item__icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                    <span class="nav-item__label">Transactions</span>
+                </button>
+                <button class="nav-item" data-section="Budgets" data-route="budgets.html" type="button">
+                    <span class="nav-item__icon"><i class="fa-solid fa-chart-pie"></i></span>
+                    <span class="nav-item__label">Budgets</span>
+                </button>
+                <button class="nav-item" data-section="Pots" data-route="pots.html" type="button">
+                    <span class="nav-item__icon"><i class="fa-solid fa-jar"></i></span>
+                    <span class="nav-item__label">Pots</span>
+                </button>
+                <button class="nav-item" data-section="Recurring Bills" data-route="recurring-bills.html" type="button">
+                    <span class="nav-item__icon"><i class="fa-solid fa-receipt"></i></span>
+                    <span class="nav-item__label">Recurring bills</span>
+                </button>
+            </nav>
+
+            <button class="sidebar__toggle" id="menuToggle" type="button" aria-label="Minimize menu">
+                <span class="nav-item__icon"><i class="fa-solid fa-left-long"></i></span>
+                <span class="nav-item__label">Minimize Menu</span>
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Overview</h2>
+                </div>
+                <button class="logout-btn" id="logoutButton" type="button">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </header>
+
+            <p class="auth-warning" id="authWarning" role="alert" aria-live="polite"></p>
+
+            <section class="summary-grid" aria-label="Financial summary">
+                <article class="summary-card summary-card--dark">
+                    <p class="summary-card__label">Current Balance</p>
+                    <p class="summary-card__amount" data-total-balance>$0.00</p>
+                </article>
+                <article class="summary-card">
+                    <p class="summary-card__label">Income</p>
+                    <p class="summary-card__amount" data-income>$0.00</p>
+                </article>
+                <article class="summary-card">
+                    <p class="summary-card__label">Expenses</p>
+                    <p class="summary-card__amount" data-expenses>$0.00</p>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <div class="content-column">
+                    <article class="panel panel--pots">
+                        <div class="panel__header">
+                            <h3>Pots</h3>
+                            <button class="panel__link" data-route="pots.html" type="button">See Details <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                        <div class="pots-card">
+                            <div class="pots-card__icon"><i class="fa-solid fa-jar"></i></div>
+                            <div>
+                                <p class="pots-card__label">Pots</p>
+                                <p class="pots-card__amount" data-pots>$0</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel panel--transactions">
+                        <div class="panel__header">
+                            <h3>Transactions</h3>
+                            <button class="panel__link" data-route="transactions.html" type="button">See Details <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <p class="panel__empty">No Data Provided</p>
+                    </article>
+                </div>
+
+                <div class="content-column">
+                    <article class="panel panel--budgets">
+                        <div class="panel__header">
+                            <h3>Budgets</h3>
+                            <button class="panel__link" data-route="budgets.html" type="button">See Details <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <p class="panel__empty">No Data Provided.</p>
+                    </article>
+
+                    <article class="panel panel--bills">
+                        <div class="panel__header">
+                            <h3>Recurring Bills</h3>
+                            <button class="panel__link" data-route="recurring-bills.html" type="button">See Details <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                        <div class="bill-list">
+                            <div class="bill-row bill-row--paid">
+                                <span>Paid Bills</span>
+                                <strong data-paid-bills>$0.00</strong>
+                            </div>
+                            <div class="bill-row bill-row--upcoming">
+                                <span>Total Upcoming</span>
+                                <strong data-total-upcoming>$0.00</strong>
+                            </div>
+                            <div class="bill-row bill-row--due">
+                                <span>Due Soon</span>
+                                <strong data-due-soon>$0.00</strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
